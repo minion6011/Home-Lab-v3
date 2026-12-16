@@ -806,14 +806,24 @@ function playerUpdateUI() {
     domElSgPy.playerRange.style.setProperty('--range-progress-width', `${(domElSgPy.playerRange.value - domElSgPy.playerRange.min) / (domElSgPy.playerRange.max - domElSgPy.playerRange.min) * 100}%`);
 }
 
-domElSongs.audioControll.addEventListener('ended', async () => {
+domElSongs.audioControll.addEventListener('timeupdate', async () => {
+    if (!domElSongs.audioControll.duration || isNaN(domElSongs.audioControll.duration))
+        return;
+    
+    let duration = domElSongs.audioControll.duration;
+    let currentTime = domElSongs.audioControll.currentTime;
+
+    let timeLeft = duration - currentTime;
+
+    if (timeLeft > 1.5)
+        return;
+
     if (isLopping) { // Used instead of 'audio.loop = true' for letting Discord RPC work
         await playSong(oldSong[oldSong.length-1])
         oldSong.splice(oldSong.length-1, 1);
     } else {
         await playSong(nextSongId);
     }
-    
 });
 
 /**
