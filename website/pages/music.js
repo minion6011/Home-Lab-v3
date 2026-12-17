@@ -1,8 +1,9 @@
 /* --- Config --- */
 let RPCEnabled = true; 
-let maxIcoSize = 10; // Max Playlist Ico Size in MB
+let maxIcoSize = 10; // Max playlist ico size in MB
 let animationSongs = 20; // Start animation limit
 const maxOldSongs = 4;
+let timeTolerance = 1.0; // Time tolerance Before a new song starts
 /* --- Variables --- */
 // Songs Related
 let nDownload = 0;
@@ -519,14 +520,21 @@ function deleteChangeState(fstate=null) {
  */
 function SearchMenu(fclose=false) {
     const element = domElPlaylist.searchModal;
-    if (element.style.display != "none" || fclose) { // Fade Out
-        element.classList.add("visible", "out");
-        element.addEventListener("animationend", () => {
-            element.classList.remove("visible", "out");
+
+    if (element.style.display != "none") {
+        if (fclose) {
+            element.classList.remove("visible");
             element.style.display = "none";
             domElPlaylist.searchModalInput.value = "";
-        }, { once: true });
-    } else if (!element.classList.contains("visible")) { // Fade In
+        } else {
+            element.classList.add("visible", "out");
+            element.addEventListener("animationend", () => {
+                element.classList.remove("visible", "out");
+                element.style.display = "none";
+                domElPlaylist.searchModalInput.value = "";
+            }, { once: true });
+        }
+    } else if (!element.classList.contains("visible") && !fclose) { // Fade In
         element.style.display = "flex";
         element.classList.add("visible");
     }
@@ -815,7 +823,7 @@ domElSongs.audioControll.addEventListener('timeupdate', async () => {
 
     let timeLeft = duration - currentTime;
 
-    if (timeLeft > 1.5)
+    if (timeLeft > timeTolerance)
         return;
 
     if (isLopping) { // Used instead of 'audio.loop = true' for letting Discord RPC work
