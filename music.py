@@ -3,7 +3,8 @@ import time
 import yt_dlp
 
 CLIENT_COMBOS = [
-    "tv,web_safari",
+    "tv",
+    "web_safari",
     "android",
     "ios",
     "web",
