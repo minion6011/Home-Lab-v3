@@ -4,8 +4,13 @@ import yt_dlp
 
 CLIENT_COMBOS = [
     "tv",
+    "tv_embedded",
     "web_safari",
+    "web_embedded",
+    "web_music",
+    "mweb",
     "android",
+    "android_vr",
     "ios",
     "web",
 ]
